@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selenium Practice</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+  section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  input, button { font: inherit; padding: 6px 10px; margin: 4px 0; }
+  .primary { background: #1d4ed8; color: #fff; border: 0; border-radius: 4px; }
+  table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: 4px 12px; }
+  pre { background: #f3f4f6; padding: 12px; overflow-x: auto; }
+</style>
+</head>
+<body>
+<h1>Selenium Practice</h1>
+
+<section>
+  <h2>1. Login form</h2>
+  <form id="login">
+    <input id="email" name="userEmail" class="field" placeholder="Email"><br>
+    <input id="password" name="userPassword" class="field" type="password" placeholder="Password"><br>
+    <button type="button" class="btn primary" data-testid="submit" onclick="show('Signed in')">Sign in</button>
+    <button type="button" class="btn secondary" onclick="show('Cancelled')">Cancel</button>
+    <button type="button" class="btn secondary" onclick="show('Help opened')">Help</button>
+  </form>
+  <a href="#reset">Forgot password?</a>
+  <p id="message"></p>
+</section>
+
+<section>
+  <h2>2. Table</h2>
+  <table id="users">
+    <tr><th>Name</th><th>Role</th><th>Action</th></tr>
+    <tr><td>Sara</td><td>Admin</td><td><button class="edit">Edit</button></td></tr>
+    <tr><td>Omar</td><td>Tester</td><td><button class="edit">Edit</button></td></tr>
+    <tr><td>Mona</td><td>Developer</td><td><button class="edit">Edit</button></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>3. Waits</h2>
+  <button id="load" onclick="loadLater()">Load data</button>
+  <div id="area"></div>
+</section>
+
+<section>
+  <h2>Tasks</h2>
+  <ol>
+    <li>Find the email field in 3 different ways.</li>
+    <li>Count the elements with class <code>btn</code>.</li>
+    <li>Find the Cancel button (not Help).</li>
+    <li>Find the link by its text.</li>
+    <li>Find the Edit button in Omar's row.</li>
+    <li>Click "Load data", then wait for the result and read it.</li>
+  </ol>
+  <details>
+    <summary>Show answers</summary>
+<pre>1. By.id("email")
+   By.name("userEmail")
+   By.cssSelector("#login input[placeholder='Email']")
+
+2. driver.findElements(By.className("btn")).size()   // 3
+
+3. By.xpath("//button[text()='Cancel']")
+
+4. By.linkText("Forgot password?")
+
+5. By.xpath("//tr[td[text()='Omar']]//button")
+
+6. driver.findElement(By.id("load")).click();
+   WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+   String text = wait.until(
+       ExpectedConditions.visibilityOfElementLocated(By.id("result"))).getText();</pre>
+  </details>
+</section>
+
+<script>
+  function show(text) { document.getElementById('message').textContent = text; }
+  function loadLater() {
+    var area = document.getElementById('area');
+    area.textContent = 'Loading...';
+    setTimeout(function () { area.innerHTML = '<p id="result">Data loaded</p>'; }, 3000);
+  }
+</script>
+</body>
+</html>
