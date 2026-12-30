@@ -1,63 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selenium Practice</title>
-<style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
-  section { border: 1px solid #ccc; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-  input, button { font: inherit; padding: 6px 10px; margin: 4px 0; }
-  .primary { background: #1d4ed8; color: #fff; border: 0; border-radius: 4px; }
-  table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: 4px 12px; }
-  pre { background: #f3f4f6; padding: 12px; overflow-x: auto; }
-</style>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>Selenium Practice</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 720px;
+            margin: 24px auto;
+            padding: 0 16px;
+            line-height: 1.5;
+        }
+
+        section {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        input, button, select, textarea {
+            font: inherit;
+            padding: 6px 10px;
+            margin: 4px 0;
+        }
+
+        .primary {
+            background: #1d4ed8;
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        td, th {
+            border: 1px solid #ccc;
+            padding: 4px 12px;
+        }
+
+        pre {
+            background: #f3f4f6;
+            padding: 12px;
+            overflow-x: auto;
+        }
+
+        .result {
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        #menu {
+            display: inline-block;
+        }
+
+        #submenu {
+            display: none;
+        }
+
+        #menu:hover #submenu {
+            display: block;
+        }
+
+        .box {
+            border: 1px dashed #888;
+            padding: 12px;
+            margin: 8px 0;
+            user-select: none;
+        }
+
+        iframe {
+            width: 100%;
+            height: 130px;
+            border: 1px solid #ccc;
+        }
+    </style>
 </head>
 <body>
 <h1>Selenium Practice</h1>
 
 <section>
-  <h2>1. Login form</h2>
-  <form id="login">
-    <input id="email" name="userEmail" class="field" placeholder="Email"><br>
-    <input id="password" name="userPassword" class="field" type="password" placeholder="Password"><br>
-    <button type="button" class="btn primary" data-testid="submit" onclick="show('Signed in')">Sign in</button>
-    <button type="button" class="btn secondary" onclick="show('Cancelled')">Cancel</button>
-    <button type="button" class="btn secondary" onclick="show('Help opened')">Help</button>
-  </form>
-  <a href="#reset">Forgot password?</a>
-  <p id="message"></p>
+    <h2>1. Login form</h2>
+    <form id="login">
+        <input class="field" id="email" name="userEmail" placeholder="Email"><br>
+        <input class="field" id="password" name="userPassword" placeholder="Password" type="password"><br>
+        <button class="btn primary" data-testid="submit" onclick="show('message','Signed in')" type="button">Sign in
+        </button>
+        <button class="btn secondary" onclick="show('message','Cancelled')" type="button">Cancel</button>
+        <button class="btn secondary" onclick="show('message','Help opened')" type="button">Help</button>
+    </form>
+    <a href="#reset">Forgot password?</a>
+    <p class="result" id="message"></p>
 </section>
 
 <section>
-  <h2>2. Table</h2>
-  <table id="users">
-    <tr><th>Name</th><th>Role</th><th>Action</th></tr>
-    <tr><td>Sara</td><td>Admin</td><td><button class="edit">Edit</button></td></tr>
-    <tr><td>Omar</td><td>Tester</td><td><button class="edit">Edit</button></td></tr>
-    <tr><td>Mona</td><td>Developer</td><td><button class="edit">Edit</button></td></tr>
-  </table>
+    <h2>2. Table</h2>
+    <table id="users">
+        <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td>Sara</td>
+            <td>Admin</td>
+            <td>
+                <button class="edit">Edit</button>
+            </td>
+        </tr>
+        <tr>
+            <td>Omar</td>
+            <td>Tester</td>
+            <td>
+                <button class="edit">Edit</button>
+            </td>
+        </tr>
+        <tr>
+            <td>Mona</td>
+            <td>Developer</td>
+            <td>
+                <button class="edit">Edit</button>
+            </td>
+        </tr>
+    </table>
 </section>
 
 <section>
-  <h2>3. Waits</h2>
-  <button id="load" onclick="loadLater()">Load data</button>
-  <div id="area"></div>
+    <h2>3. Waits</h2>
+    <button id="load" onclick="loadLater()">Load data</button>
+    <div id="area"></div>
 </section>
 
 <section>
-  <h2>Tasks</h2>
-  <ol>
-    <li>Find the email field in 3 different ways.</li>
-    <li>Count the elements with class <code>btn</code>.</li>
-    <li>Find the Cancel button (not Help).</li>
-    <li>Find the link by its text.</li>
-    <li>Find the Edit button in Omar's row.</li>
-    <li>Click "Load data", then wait for the result and read it.</li>
-  </ol>
-  <details>
-    <summary>Show answers</summary>
-<pre>1. By.id("email")
+    <h2>4. Checkboxes</h2>
+    <label><input name="skill" type="checkbox" value="java"> Java</label><br>
+    <label><input name="skill" type="checkbox" value="selenium"> Selenium</label><br>
+    <label><input checked name="skill" type="checkbox" value="jira"> Jira</label><br>
+    <label><input id="agree" onchange="document.getElementById('continue').disabled = !this.checked" type="checkbox"> I
+        agree</label><br>
+    <button disabled id="continue" onclick="show('checkResult','Continued')" type="button">Continue</button>
+    <p class="result" id="checkResult"></p>
+</section>
+
+<section>
+    <h2>5. Radio buttons</h2>
+    <label><input name="level" onchange="show('radioResult', this.value)" type="radio" value="junior"> Junior</label>
+    <label><input name="level" onchange="show('radioResult', this.value)" type="radio" value="mid"> Mid</label>
+    <label><input name="level" onchange="show('radioResult', this.value)" type="radio" value="senior"> Senior</label>
+    <p class="result" id="radioResult"></p>
+</section>
+
+<section>
+    <h2>6. Dropdowns</h2>
+    <select id="country" onchange="show('selectResult', this.value)">
+        <option value="">Choose a country</option>
+        <option value="eg">Egypt</option>
+        <option value="sa">Saudi Arabia</option>
+        <option value="ae">UAE</option>
+    </select>
+    <p class="result" id="selectResult"></p>
+    <label for="tools">Tools (multi-select)</label><br>
+    <select id="tools" multiple size="4">
+        <option>Selenium</option>
+        <option>Postman</option>
+        <option>JMeter</option>
+        <option>Jira</option>
+    </select>
+</section>
+
+<section>
+    <h2>7. Alerts</h2>
+    <button id="alertBtn" onclick="alert('This is an alert'); show('alertResult','Alert closed')">Alert</button>
+    <button id="confirmBtn" onclick="show('alertResult', confirm('Delete this item?') ? 'Deleted' : 'Kept')">Confirm
+    </button>
+    <button id="promptBtn" onclick="askName()">Prompt</button>
+    <button id="lateAlertBtn" onclick="setTimeout(function () { alert('Late alert'); }, 3000)">Alert after 3s</button>
+    <p class="result" id="alertResult"></p>
+</section>
+
+<section>
+    <h2>8. New window</h2>
+    <button id="newWindow" onclick="openWindow()">Open new window</button>
+</section>
+
+<section>
+    <h2>9. iframe</h2>
+    <iframe id="frame"
+            srcdoc="<input id='inside' placeholder='Inside the frame'> <button id='frameBtn' onclick=&quot;document.getElementById('out').textContent = 'Hello ' + document.getElementById('inside').value&quot;>Send</button><p id='out'></p>"></iframe>
+</section>
+
+<section>
+    <h2>10. Mouse actions</h2>
+    <div id="menu">
+        <button type="button">Hover me</button>
+        <div id="submenu"><a href="#settings" onclick="show('mouseResult','Settings clicked')">Settings</a></div>
+    </div>
+    <div class="box" id="double" ondblclick="show('mouseResult','Double clicked')">Double-click here</div>
+    <div class="box" id="right" oncontextmenu="show('mouseResult','Right clicked'); return false">Right-click here</div>
+    <p class="result" id="mouseResult"></p>
+</section>
+
+<section>
+    <h2>11. File upload</h2>
+    <input id="upload" onchange="show('fileResult', this.files.length ? this.files[0].name : '')" type="file">
+    <p class="result" id="fileResult"></p>
+</section>
+
+<section>
+    <h2>Tasks</h2>
+    <ol>
+        <li>Find the email field in 3 different ways.</li>
+        <li>Count the elements with class <code>btn</code>.</li>
+        <li>Find the Cancel button (not Help).</li>
+        <li>Find the link by its text.</li>
+        <li>Find the Edit button in Omar's row.</li>
+        <li>Click "Load data", then wait for the result and read it.</li>
+        <li>Select the Selenium checkbox only if it is not selected.</li>
+        <li>Check that Continue is disabled, tick "I agree", then click it.</li>
+        <li>Select the "Mid" radio button and verify it is selected.</li>
+        <li>Choose Egypt from the dropdown.</li>
+        <li>Select Postman and Jira in the multi-select.</li>
+        <li>Accept the alert and read its text.</li>
+        <li>Dismiss the confirm box and verify the result is "Kept".</li>
+        <li>Type your name in the prompt and accept it.</li>
+        <li>Wait for the late alert and accept it.</li>
+        <li>Open the new window, read its heading, close it and return.</li>
+        <li>Type inside the iframe, click Send, then return to the main page.</li>
+        <li>Hover over the menu and click Settings.</li>
+        <li>Double-click and right-click the boxes.</li>
+        <li>Upload a file.</li>
+    </ol>
+    <details>
+        <summary>Show answers</summary>
+        <pre>1. By.id("email")
    By.name("userEmail")
    By.cssSelector("#login input[placeholder='Email']")
 
@@ -72,17 +250,94 @@
 6. driver.findElement(By.id("load")).click();
    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
    String text = wait.until(
-       ExpectedConditions.visibilityOfElementLocated(By.id("result"))).getText();</pre>
-  </details>
+       ExpectedConditions.visibilityOfElementLocated(By.id("result"))).getText();
+
+7. WebElement box = driver.findElement(By.cssSelector("input[value='selenium']"));
+   if (!box.isSelected()) box.click();
+
+8. WebElement next = driver.findElement(By.id("continue"));
+   Assert.assertFalse(next.isEnabled());
+   driver.findElement(By.id("agree")).click();
+   next.click();
+
+9. WebElement mid = driver.findElement(By.cssSelector("input[value='mid']"));
+   mid.click();
+   Assert.assertTrue(mid.isSelected());
+
+10. Select country = new Select(driver.findElement(By.id("country")));
+    country.selectByVisibleText("Egypt");   // or selectByValue("eg")
+
+11. Select tools = new Select(driver.findElement(By.id("tools")));
+    tools.selectByVisibleText("Postman");
+    tools.selectByVisibleText("Jira");
+
+12. driver.findElement(By.id("alertBtn")).click();
+    Alert alert = driver.switchTo().alert();
+    String alertText = alert.getText();
+    alert.accept();
+
+13. driver.findElement(By.id("confirmBtn")).click();
+    driver.switchTo().alert().dismiss();
+    Assert.assertEquals(driver.findElement(By.id("alertResult")).getText(), "Kept");
+
+14. driver.findElement(By.id("promptBtn")).click();
+    Alert prompt = driver.switchTo().alert();
+    prompt.sendKeys("Osama");
+    prompt.accept();
+
+15. driver.findElement(By.id("lateAlertBtn")).click();
+    new WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(ExpectedConditions.alertIsPresent()).accept();
+
+16. String main = driver.getWindowHandle();
+    driver.findElement(By.id("newWindow")).click();
+    for (String handle : driver.getWindowHandles()) {
+        if (!handle.equals(main)) driver.switchTo().window(handle);
+    }
+    String heading = driver.findElement(By.tagName("h1")).getText();
+    driver.close();
+    driver.switchTo().window(main);
+
+17. driver.switchTo().frame("frame");
+    driver.findElement(By.id("inside")).sendKeys("Osama");
+    driver.findElement(By.id("frameBtn")).click();
+    driver.switchTo().defaultContent();
+
+18. Actions actions = new Actions(driver);
+    actions.moveToElement(driver.findElement(By.id("menu"))).perform();
+    driver.findElement(By.linkText("Settings")).click();
+
+19. actions.doubleClick(driver.findElement(By.id("double"))).perform();
+    actions.contextClick(driver.findElement(By.id("right"))).perform();
+
+20. driver.findElement(By.id("upload"))
+        .sendKeys("C:\\path\\to\\file.txt");   // use a real full path</pre>
+    </details>
 </section>
 
 <script>
-  function show(text) { document.getElementById('message').textContent = text; }
-  function loadLater() {
-    var area = document.getElementById('area');
-    area.textContent = 'Loading...';
-    setTimeout(function () { area.innerHTML = '<p id="result">Data loaded</p>'; }, 3000);
-  }
+    function show(id, text) {
+        document.getElementById(id).textContent = text;
+    }
+
+    function loadLater() {
+        var area = document.getElementById('area');
+        area.textContent = 'Loading...';
+        setTimeout(function () {
+            area.innerHTML = '<p id="result">Data loaded</p>';
+        }, 3000);
+    }
+
+    function askName() {
+        var name = prompt('What is your name?');
+        show('alertResult', name ? 'Hello ' + name : 'No name entered');
+    }
+
+    function openWindow() {
+        var w = window.open('', '_blank');
+        w.document.write('<title>New Window</title><h1>Welcome to the new window</h1>');
+        w.document.close();
+    }
 </script>
 </body>
 </html>
